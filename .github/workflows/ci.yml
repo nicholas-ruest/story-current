@@ -1,0 +1,20 @@
+name: validate
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { toolchain: 1.99.1, targets: wasm32-unknown-unknown, components: clippy,rustfmt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: cargo install wasm-pack --version 0.15.1 --locked
+      - run: cargo install cargo-audit --version 0.22.1 --locked
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: ./scripts/validate.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: "story-current-evidence-${{ github.sha }}", path: "evidence\nplaywright-report", if-no-files-found: error }
+

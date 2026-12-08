@@ -1,0 +1,48 @@
+[package]
+name = "story-current"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+description = "Local-first story momentum explorer"
+repository = "https://github.com/nicholas-ruest/story-current"
+include = [
+  "/src/**", "/evidence/*-fixtures.json", "/evidence/preregistration.json",
+  "/evidence/benchmark-output.json", "/contracts/**", "/vendor/env_logger-shim/**",
+  "/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE",
+]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22.1"
+flexbuffers = "25.12.19"
+js-sys = "0.3.83"
+ruv-fann = { version = "=0.2.3", git = "https://github.com/ruvnet/ruv-FANN", rev = "fc575c8c6cdbd18cca92fb07ddfdcd87c60d34a8", default-features = false }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+sha2 = "0.10.9"
+# The application always builds the exact git revision below. crates.io 0.3.4
+# is yanked, so Cargo packaging resolves the compatible 0.3.5 registry fallback.
+sublinear = { version = "0.3.4", git = "https://github.com/ruvnet/sublinear-time-solver", rev = "41175473700b7be65ce5e834dad12de3f20da15f", package = "sublinear", default-features = false, features = ["std", "serde"] }
+thiserror = "2.0.17"
+wasm-bindgen = "0.2.106"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+panic = "abort"
+
+[patch.crates-io]
+# The pinned solver's `std` feature requires only `env_logger::try_init()` but
+# otherwise pulls the unmaintained `humantime` parser. The exact no_std revision
+# does not compile (upstream modules import std unconditionally), so this tiny
+# API-compatible adapter removes that unreachable parser without altering the
+# solver source or ignoring a RustSec advisory.
+env_logger = { path = "vendor/env_logger-shim" }
+

@@ -1,0 +1,10 @@
+/target/
+/dist/
+/node_modules/
+/web/generated/
+/playwright-report/
+/test-results/
+/.lighthouseci/
+/.DS_Store
+/*.tsbuildinfo
+

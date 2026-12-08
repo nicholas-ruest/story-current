@@ -1,0 +1,18 @@
+{
+  "frozen_before_evaluation": true,
+  "mechanism": "fixed information-bounded weight-space program executed by ruv-FANN",
+  "calibration_fixture_count": 12,
+  "held_out_fixture_count": 30,
+  "candidate_threshold": 0.43,
+  "baseline": "transition_gap >= 0.5 && (sentence_jump >= 0.5 || repetition >= 0.5)",
+  "pass": {
+    "candidate_f1_gain_min": 0.20,
+    "candidate_false_positive_rate_max": 0.15,
+    "candidate_recall_min": 0.75,
+    "counterfactual_error_max": 0.20,
+    "solver_residual_max": 0.000001,
+    "deterministic_runs": 5
+  },
+  "non_claims": ["reader attention", "literary quality", "causal improvement", "market success"]
+}
+

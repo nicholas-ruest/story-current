@@ -1,0 +1,14 @@
+{
+  "fixture_set": "held-out-fixtures.json",
+  "calibration_count": 12,
+  "held_out_count": 30,
+  "threshold": 0.4300000071525574,
+  "baseline_f1": 0.42105263157894735,
+  "candidate_f1": 0.9655172413793104,
+  "f1_gain": 0.544464609800363,
+  "recall": 0.9333333333333333,
+  "false_positive_rate": 0.0,
+  "counterfactual_error": 0.0,
+  "max_solver_residual": 5.658988117211607e-10,
+  "deterministic_hashes": 1
+}
