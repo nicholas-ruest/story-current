@@ -55,7 +55,7 @@ See [ADR-001](docs/adr/ADR-001-story-current.md). Observed, authored, inferred, 
 
 ## Setup and verification
 
-Requirements: Rust 1.99.1 with `wasm32-unknown-unknown`, wasm-pack 0.15.1, Node 22+, npm 10+, and Chrome for browser checks.
+Requirements: Rust 1.99.1 with `wasm32-unknown-unknown`, wasm-pack 0.15.1, Node 22+, npm 10+, Chrome for browser checks, ripgrep, and `xmllint` (`libxml2-utils` on Ubuntu).
 
 ```bash
 npm ci

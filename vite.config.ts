@@ -5,7 +5,7 @@ export default defineConfig({
   base: "/story-current/",
   plugins: [react()],
   build: { outDir: "dist", sourcemap: true },
-  server: { host: "127.0.0.1", port: 4173 },
-  preview: { host: "127.0.0.1", port: 4173 },
+  server: { host: "127.0.0.1", port: 4187, strictPort: true },
+  preview: { host: "127.0.0.1", port: 4187, strictPort: true },
 });
 

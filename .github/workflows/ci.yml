@@ -7,9 +7,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        with: { toolchain: 1.99.1, targets: wasm32-unknown-unknown, components: clippy,rustfmt }
+        with:
+          toolchain: 1.99.1
+          targets: wasm32-unknown-unknown
+          components: clippy,rustfmt
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      - name: Install validation prerequisites
+        run: sudo apt-get update && sudo apt-get install --yes ripgrep libxml2-utils
       - run: cargo install wasm-pack --version 0.15.1 --locked
       - run: cargo install cargo-audit --version 0.22.1 --locked
       - run: npm ci
